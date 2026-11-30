@@ -24,7 +24,7 @@ namespace ECommerceApp.Controllers
             return Ok(listOfProducts);
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("GetProductById/{id}")]
         public IActionResult GetProductById(int id)
         {
             using ECommerceDBContex eCommerceDBContex = new ECommerceDBContex();
@@ -57,11 +57,11 @@ namespace ECommerceApp.Controllers
             return Ok(productsByName);
         }
 
-        [HttpGet("GetProductByCategory")]
-        public IActionResult GetProductByCategory()
+        [HttpGet("GetProductByCategory/{categoryId}")]
+        public IActionResult GetProductByCategory(int categoryId)
         {
             using ECommerceDBContex eCommerceDBContex = new ECommerceDBContex();
-            var productsByCategory = eCommerceDBContex.Products.Select(p => new ProductDto()
+            var productsByCategory = eCommerceDBContex.Products.Where(p => p.CategoryId == categoryId).Select(p => new ProductDto()
             {
                 Id = p.Id,
                 Name = p.Name,
