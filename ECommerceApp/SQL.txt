@@ -1,0 +1,63 @@
+﻿INSERT INTO Categories (Name, Description, CreatedAt, UpdatedAt)
+VALUES
+('Electronics', 'Electronic devices and accessories', GETDATE(), GETDATE()),
+('Fashion', 'Clothing and accessories', GETDATE(), GETDATE()),
+('Books', 'Books and educational materials', GETDATE(), GETDATE());
+
+INSERT INTO Products
+(Name, Description, Price, StockQuantity, IsAvailable, CategoryId, CreatedAt, UpdatedAt)
+VALUES
+('iPhone 15', 'Apple smartphone', 45000, 20, 1, 1, GETDATE(), GETDATE()),
+('Samsung Galaxy S24', 'Samsung flagship phone', 38000, 15, 1, 1, GETDATE(), GETDATE()),
+('Men T-Shirt', 'Cotton t-shirt', 350, 100, 1, 2, GETDATE(), GETDATE()),
+('ASP.NET Core Book', 'Programming guide', 600, 50, 1, 3, GETDATE(), GETDATE());
+
+INSERT INTO Customers
+(FullName, Email, PhoneNumber, Address, CreatedAt, UpdatedAt)
+VALUES
+('Ahmed Hassan', 'ahmed@example.com', '01012345678', 'Cairo', GETDATE(), GETDATE()),
+('Sara Mohamed', 'sara@example.com', '01087654321', 'Alexandria', GETDATE(), GETDATE()),
+('Omar Ali', 'omar@example.com', '01111222333', 'Giza', GETDATE(), GETDATE());
+
+INSERT INTO Coupons
+(Code, DiscountPercentage, ExpiryDate, IsActive, CreatedAt, UpdatedAt)
+VALUES
+('WELCOME10', 10, DATEADD(MONTH, 3, GETDATE()), 1, GETDATE(), GETDATE()),
+('SALE20', 20, DATEADD(MONTH, 1, GETDATE()), 1, GETDATE(), GETDATE());
+
+INSERT INTO Carts
+(CustomerId, CreatedAt, UpdatedAt)
+VALUES
+(1, GETDATE(), GETDATE()),
+(2, GETDATE(), GETDATE()),
+(3, GETDATE(), GETDATE());
+
+INSERT INTO CartItems
+(Quantity, CartId, ProductId, CreatedAt, UpdatedAt)
+VALUES
+(1, 1, 1, GETDATE(), GETDATE()),
+(2, 1, 3, GETDATE(), GETDATE()),
+(1, 2, 2, GETDATE(), GETDATE()),
+(3, 3, 4, GETDATE(), GETDATE());
+
+INSERT INTO Orders
+(OrderDate, [Status], TotalAmount, CustomerId, CouponId, CreatedAt, UpdatedAt)
+VALUES
+(GETDATE(), 0, 45350, 1, 1, GETDATE(), GETDATE()),
+(GETDATE(), 1, 38000, 2, NULL, GETDATE(), GETDATE()),
+(GETDATE(), 2, 1800, 3, 2, GETDATE(), GETDATE());
+
+INSERT INTO OrderItems
+(OrderId, ProductId, Quantity, UnitPrice, CreatedAt, UpdatedAt)
+VALUES
+(1, 1, 1, 45000, GETDATE(), GETDATE()),
+(1, 3, 1, 350, GETDATE(), GETDATE()),
+(2, 2, 1, 38000, GETDATE(), GETDATE()),
+(3, 4, 3, 600, GETDATE(), GETDATE());
+
+INSERT INTO Payments
+(Amount, Status, PaymentDate, PaymentMethod, OrderId, CreatedAt, UpdatedAt)
+VALUES
+(45350, 0, GETDATE(), 'Credit Card', 1, GETDATE(), GETDATE()),
+(38000, 1, GETDATE(), 'Cash', 2, GETDATE(), GETDATE()),
+(1800, 0, GETDATE(), 'Visa', 3, GETDATE(), GETDATE());
