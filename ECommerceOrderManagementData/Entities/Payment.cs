@@ -8,12 +8,17 @@ using System.Threading.Tasks;
 
 namespace ECommerceOrderManagementData.Entities
 {
+    public enum PaymentStatus
+    {
+        Pending = 0,
+        Paid = 1
+    }
     public class Payment : BaseEntity
     {
         public int Id { get; set; }
         [Precision(18, 2)]
         public decimal Amount { get; set; }
-        public int Status { get; set; }
+        public PaymentStatus Status { get; set; }
         public DateTime? PaymentDate { get; set; }
         [MaxLength(50)]
         public string PaymentMethod { get; set; }

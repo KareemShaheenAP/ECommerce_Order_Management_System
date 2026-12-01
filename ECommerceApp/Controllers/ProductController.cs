@@ -1,4 +1,4 @@
-﻿using ECommerceApp.DTOs;
+﻿using ECommerceApp.DTOs.Product;
 using ECommerceOrderManagementData;
 using ECommerceOrderManagementData.Entities;
 using Microsoft.AspNetCore.Mvc;
@@ -14,13 +14,14 @@ namespace ECommerceApp.Controllers
         public IActionResult GetAllProducts()
         {
             using ECommerceDBContex eCommerceDBContex = new ECommerceDBContex();
-            var listOfProducts = eCommerceDBContex.Products.Select(p => new ProductDto()
+            var listOfProducts = eCommerceDBContex.Products.Select(p => new GetProductDto()
             {
                 Id = p.Id,
                 Name = p.Name,
                 Price = p.Price,
                 StockQuantity = p.StockQuantity
             }).ToList();
+
             return Ok(listOfProducts);
         }
 
@@ -28,17 +29,19 @@ namespace ECommerceApp.Controllers
         public IActionResult GetProductById(int id)
         {
             using ECommerceDBContex eCommerceDBContex = new ECommerceDBContex();
-            var product = eCommerceDBContex.Products.Where(p => p.Id == id).Select(p => new ProductDto()
+            var product = eCommerceDBContex.Products.Where(p => p.Id == id).Select(p => new GetProductDto()
             {
                 Id = p.Id,
                 Name = p.Name,
                 Price = p.Price,
                 StockQuantity = p.StockQuantity
             }).FirstOrDefault();
+
             if (product == null) 
             {
                 return NotFound();
             }
+
             return Ok(product);
         }
 
@@ -46,7 +49,7 @@ namespace ECommerceApp.Controllers
         public IActionResult GetProductByName(string name)
         {
             using ECommerceDBContex eCommerceDBContex = new ECommerceDBContex();
-            var productsByName = eCommerceDBContex.Products.Where(p => p.Name.Contains(name)).Select(p => new ProductDto()
+            var productsByName = eCommerceDBContex.Products.Where(p => p.Name.Contains(name)).Select(p => new GetProductDto()
             {
                 Id = p.Id,
                 Name = p.Name,
@@ -61,7 +64,7 @@ namespace ECommerceApp.Controllers
         public IActionResult GetProductByCategory(int categoryId)
         {
             using ECommerceDBContex eCommerceDBContex = new ECommerceDBContex();
-            var productsByCategory = eCommerceDBContex.Products.Where(p => p.CategoryId == categoryId).Select(p => new ProductDto()
+            var productsByCategory = eCommerceDBContex.Products.Where(p => p.CategoryId == categoryId).Select(p => new GetProductDto()
             {
                 Id = p.Id,
                 Name = p.Name,
@@ -77,7 +80,7 @@ namespace ECommerceApp.Controllers
         public IActionResult GetProductWithStock()
         {
             using ECommerceDBContex eCommerceDBContex = new ECommerceDBContex();
-            var productsWithStock = eCommerceDBContex.Products.Where(p => p.StockQuantity > 0).Select(p => new ProductDto()
+            var productsWithStock = eCommerceDBContex.Products.Where(p => p.StockQuantity > 0).Select(p => new GetProductDto()
             {
                 Id = p.Id,
                 Name = p.Name,
@@ -88,5 +91,58 @@ namespace ECommerceApp.Controllers
             return Ok(productsWithStock);
         }
 
+        [HttpPost("CreateProduct")]
+        public IActionResult CreateProduct(CreateProductDto product)
+        {
+            if (product.CategoryId == 0)
+            {
+                return BadRequest();
+            }
+            using ECommerceDBContex eCommerceDBContex = new ECommerceDBContex();
+            eCommerceDBContex.Products.Add(new Product
+            {
+                Name = product.Name,
+                Description = product.Description,
+                Price = product.Price,
+                StockQuantity= product.StockQuantity,
+                IsAvailable = product.IsAvailable,
+                CategoryId = product.CategoryId,
+            });
+
+            eCommerceDBContex.SaveChanges();
+            return StatusCode(StatusCodes.Status201Created);
+        }
+        [HttpPut("{id}")]
+        public IActionResult UpdateProduct(int id,UpdateProductDto updateProduct)
+        {
+            using ECommerceDBContex eCommerceDBContex = new ECommerceDBContex();
+            var product = eCommerceDBContex.Products.Find(id);
+            if (product == null)
+            {
+                return NotFound();
+            }
+            product.Name = updateProduct.Name;
+            product.Description = updateProduct.Description;
+            product.Price = updateProduct.Price;
+            product.StockQuantity = updateProduct.StockQuantity;
+            product.IsAvailable = updateProduct.IsAvailable;
+
+            eCommerceDBContex.SaveChanges();
+            return NoContent();
+        }
+        [HttpDelete("{id}")]
+        public IActionResult DeleteProduct(int id)
+        {
+            using ECommerceDBContex eCommerceDBContex = new ECommerceDBContex();
+            var product = eCommerceDBContex.Products.Find(id);
+            if (product == null)
+            {
+                return NotFound();
+            }
+
+            eCommerceDBContex.Products.Remove(product);
+            eCommerceDBContex.SaveChanges();
+            return NoContent();
+        }
     }
 }

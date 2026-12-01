@@ -1,8 +1,8 @@
 ﻿using ECommerceOrderManagementData.Entities;
 
-namespace ECommerceApp.DTOs
+namespace ECommerceApp.DTOs.Product
 {
-    public class ProductDto
+    public class GetProductDto
     {
         public int Id { get; set; }
         public string Name { get; set; }

@@ -1,11 +1,12 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace ECommerceApp.DTOs
+namespace ECommerceApp.DTOs.Category
 {
-    public class CategoryDto
+    public class CreateCategoryDto
     {
-        public int Id { get; set; }
+        [Required]
         public string Name { get; set; }
+        [Required]
         public string Description { get; set; }
     }
 }
