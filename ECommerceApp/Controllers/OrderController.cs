@@ -33,7 +33,6 @@ namespace ECommerceApp.Controllers
             foreach (var item in orderItem)
             {
                 item.Status = OrderStatus.Canceled;
-                item.UpdatedAt = DateTime.Now;
             }
             eCommerceDBContex.SaveChanges();
             return NoContent();
@@ -53,7 +52,7 @@ namespace ECommerceApp.Controllers
         public IActionResult GetAllOrders()
         {
             using ECommerceDBContex eCommerceDBContex = new ECommerceDBContex();
-            var orderItems = eCommerceDBContex.Orders.Select(o => new GetAllOrders()
+            var orderItems = eCommerceDBContex.Orders.Select(o => new GetAllOrdersDto()
             {
                 Id = o.Id,
                 OrderDate = o.OrderDate,
@@ -69,7 +68,7 @@ namespace ECommerceApp.Controllers
         public IActionResult GetOrderById(int id)
         {
             using ECommerceDBContex eCommerceDBContex = new ECommerceDBContex();
-            var orderDetails = eCommerceDBContex.Orders.Where(o => o.Id == id).Select(o => new GetOrderById()
+            var orderDetails = eCommerceDBContex.Orders.Where(o => o.Id == id).Select(o => new GetOrderByIdDto()
             {
                 Id = o.Id,
                 OrderDate = o.OrderDate,
@@ -84,6 +83,26 @@ namespace ECommerceApp.Controllers
                 return NotFound();
             }
             return Ok(orderDetails);
+        }
+        // Create Order (Large Req)
+
+        //
+        [HttpPut("UpdateOrderStatus/{orderId}")]
+        public IActionResult UpdateOrderStatus(int orderId,[FromBody] int statusValue)
+        {
+            using ECommerceDBContex eCommerceDBContex = new ECommerceDBContex();
+            var order = eCommerceDBContex.Orders.Find(orderId);
+            if (order == null) 
+            {
+                return NotFound();
+            }
+            if (statusValue > 2)
+            {
+                return StatusCode(StatusCodes.Status406NotAcceptable);
+            }
+            order.Status = (OrderStatus)statusValue;
+            eCommerceDBContex.SaveChanges();
+            return NoContent();
         }
     }
 }

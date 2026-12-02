@@ -26,7 +26,7 @@ namespace ECommerceOrderManagementData
                 }
                 else if (entity.State == EntityState.Modified) 
                 {
-                    entity.Entity.CreatedAt = DateTime.UtcNow;
+                    entity.Entity.UpdatedAt = DateTime.UtcNow;
                 }
             }
             return base.SaveChanges();

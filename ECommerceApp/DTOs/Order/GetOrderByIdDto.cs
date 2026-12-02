@@ -2,7 +2,7 @@
 
 namespace ECommerceApp.DTOs.Order
 {
-    public class GetOrderById
+    public class GetOrderByIdDto
     {
         public int Id { get; set; }
         public DateTime OrderDate { get; set; }
